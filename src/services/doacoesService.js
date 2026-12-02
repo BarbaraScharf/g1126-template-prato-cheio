@@ -18,10 +18,13 @@ function validarCamposObrigatorios({ tipo, quantidade, validade }) {
 }
 
 /**
- * Valida que o tipo de alimento não contém dígitos.
+ * Valida que o tipo de alimento é texto e não contém dígitos.
  * Ex: "Arroz123" é inválido; "Arroz" e "Feijão com arroz" são válidos.
  */
 function validarTipo(tipo) {
+  if (typeof tipo !== 'string') {
+    throw new Error('O tipo de alimento deve ser um texto');
+  }
   if (/\d/.test(tipo.trim())) {
     throw new Error('O tipo de alimento não pode conter números');
   }
@@ -121,7 +124,9 @@ export async function criarDoacao({ tipo, quantidade, validade } = {}) {
 
 // Histórias 2 e 5 — lista doações disponíveis, com filtro opcional por tipo.
 export async function listarDisponiveis(tipo) {
-  return repo.listarDisponiveisPorTipo(tipo);
+  // Espaços em volta do filtro são ignorados; filtro vazio lista tudo.
+  const filtro = tipo?.toString().trim();
+  return repo.listarDisponiveisPorTipo(filtro || undefined);
 }
 
 // Lista doações aceitas ou concluídas (para a aba de Reservadas).
