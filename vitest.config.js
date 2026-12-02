@@ -1,10 +1,9 @@
+const usarPostgres = !!process.env.DATABASE_URL;
+
 export default {
   test: {
-    env: {
-      DATABASE_FILE: ':memory:'
-    },
-    // pg é carregado dinamicamente apenas em produção (PostgreSQL).
-    // Externalizar impede que o Vitest tente resolver/bundlar o pg nos testes.
+    env: usarPostgres ? {} : { DATABASE_FILE: ':memory:' },
+    fileParallelism: false,
     server: {
       deps: {
         external: ['pg']
